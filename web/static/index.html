@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Articulus | Geometry Assignment</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <h1>Articulus Geometry Assignment</h1>
+        <p>Interactive Computational Geometry</p>
+    </header>
+
+    <main>
+        <nav>
+            <button class="tab active" data-mode="raster">Circle Rasterization</button>
+            <button class="tab" data-mode="circle">Best-Fit Circle</button>
+            <button class="tab" data-mode="ellipse">Best-Fit Ellipse</button>
+        </nav>
+
+        <section class="workspace">
+            <div class="panel">
+                <canvas id="grid" width="612" height="612"></canvas>
+                <p id="status" role="status">Loading grid...</p>
+            </div>
+
+            <aside class="panel">
+                <h2 id="title">Circle Rasterization</h2>
+                <p id="instructions">Click and drag to draw a circle.</p>
+
+                <div class="actions">
+                    <button id="generate" disabled>Generate (G)</button>
+                    <button id="clear">Clear (C)</button>
+                </div>
+
+                <hr>
+
+                <h3>Legend</h3>
+                <p><i class="dot gray"></i> Grid points</p>
+                <p><i class="dot blue"></i> Selected points</p>
+                <p><i class="dot red"></i> Boundary / fitted curve</p>
+
+                <hr>
+
+                <h3>Grid Information</h3>
+                <p>Grid: 20 x 20</p>
+                <p>Total points: 400</p>
+                <p>Algorithms: Python</p>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        Developed by Vivek Keskar |
+        <a href="https://github.com/vivekkeskar/ArticulusAssignment"
+           target="_blank" rel="noopener noreferrer">Source Code</a>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>
