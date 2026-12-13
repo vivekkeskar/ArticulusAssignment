@@ -131,3 +131,24 @@ footer a {
         grid-template-columns: 1fr;
     }
 }
+
+.plot-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid #222;
+    padding: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    background: white;
+}
+
+.plot-legend span {
+    display: inline-flex;
+    align-items: center;
+}
+
+canvas {
+    border: 0;
+}

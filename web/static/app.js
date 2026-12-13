@@ -53,8 +53,57 @@ function dot(x, y, r, color) {
     ctx.fill();
 }
 
+function drawPlotFrame() {
+    if (!points.length) return;
+
+    const xs = [...new Set(points.map(p => p[0]))];
+    const ys = [...new Set(points.map(p => p[1]))];
+
+    const left = xs[0] - 15;
+    const right = xs[xs.length - 1] + 15;
+    const top = ys[0] - 15;
+    const bottom = ys[ys.length - 1] + 15;
+
+    ctx.save();
+    ctx.strokeStyle = "#111111";
+    ctx.fillStyle = "#111111";
+    ctx.lineWidth = 1;
+    ctx.font = "10px Arial";
+
+    ctx.strokeRect(left, top, right - left, bottom - top);
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+
+    xs.forEach((x, i) => {
+        if (i % 2 !== 0) return;
+
+        ctx.beginPath();
+        ctx.moveTo(x, bottom);
+        ctx.lineTo(x, bottom + 5);
+        ctx.stroke();
+        ctx.fillText(x, x, bottom + 7);
+    });
+
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+
+    ys.forEach((y, i) => {
+        if (i % 2 !== 0) return;
+
+        ctx.beginPath();
+        ctx.moveTo(left - 5, y);
+        ctx.lineTo(left, y);
+        ctx.stroke();
+        ctx.fillText(y, left - 7, y);
+    });
+
+    ctx.restore();
+}
+
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawPlotFrame();
 
     if (mode === "raster" && center && radius > 0) {
         const [x, y] = center;
