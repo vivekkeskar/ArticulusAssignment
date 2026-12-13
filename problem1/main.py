@@ -15,6 +15,28 @@ class RasterizationApp:
         self.rasterizer = CircleRasterizer(self.grid)
         self.center = None
 
+        legend = tk.Frame(
+            root, bg="white",
+            highlightbackground="black",
+            highlightthickness=1
+        )
+        legend.pack(pady=(10, 0))
+
+        for color, label in [
+            ("#808080", "Grid points"),
+            ("#0000ff", "Selected points"),
+            ("#ff0000", "Boundary / Fit")
+        ]:
+            tk.Label(
+                legend,
+                text=label,
+                fg=color,
+                bg="white",
+                font=("Segoe UI", 9),
+                padx=10,
+                pady=5
+            ).pack(side="left")
+
         self.canvas = tk.Canvas(
             root,
             width=self.grid.width,
